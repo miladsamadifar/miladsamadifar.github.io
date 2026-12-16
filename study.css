@@ -1,0 +1,54 @@
+@font-face{font-family:OG;src:url(grotesk.woff2);font-weight:300 900;font-display:swap}
+@font-face{font-family:V;src:url(fa.woff2);font-weight:100 900;font-display:swap}
+:root,html[lang=fa]{--ink:#131313;--blue:#0a28ec;--night:#161616;--muted:#575757;--line:#dedede;--soft:#f4f4f4;--font:OG,V,sans-serif;--grid:radial-gradient(circle,#1111 .85px,transparent 1px) 0 0/24px 24px}
+body,html[lang=fa] body{font-family:OG,V,sans-serif;background:#fff var(--grid);font-weight:420}
+#root>.header,#portfolio>.top{border:0;background:#161616;color:white;backdrop-filter:none}
+.header .identity:before,.top .wordmark:before{content:'←';font:20px Arial;display:inline-block}
+[dir=rtl] :is(.identity,.wordmark):before{transform:rotate(180deg)}
+.header .identity small,.top .nav a,.header .head-actions a{color:#ddd}
+.header .monogram,.wordmark:after{font-size:0;background:white url(milad.svg) center/77% no-repeat;border-radius:8px;width:32px;height:32px}
+.top .wordmark{display:flex;align-items:center;gap:12px;letter-spacing:0;font-size:14px}
+.top .wordmark:after{content:'';order:-1}
+.top .wordmark:before{order:-2}
+.header .identity:hover,.top .wordmark:hover,.top .nav a:hover,.header .head-actions a:hover{color:#91abff}
+main>.hero, #root main>.hero{background:radial-gradient(circle,#ffffff14 1px,transparent 1.1px) 0 0/24px 24px,#161616;color:white}
+html[lang=en] .hero h1{font:500 clamp(43px,5.25vw,84px)/1.01 OG,sans-serif;letter-spacing:-.052em;text-wrap:balance}
+html[lang=fa] .hero h1{font-family:V,sans-serif;font-size:clamp(34px,4vw,62px);line-height:1.55;letter-spacing:0}
+main .hero :is(.intro,.hero-note,.byline,.proof,.role,.caption,.cluster figcaption,.hero-note p,.proof p){color:#ccc}
+main .hero .proof .metric,main .hero .proof strong,main .hero .role strong{color:white}
+main .hero :is(.proofbar,.role){border-color:#ffffff30}
+main .hero .eyebrow,main .proto-section .eyebrow{color:#8198ff}
+main .hero .status{color:#eee;background:transparent;border-color:#555;border-radius:32px}
+main .hero .status:before{background:#8198ff}
+main .hero-art{background:radial-gradient(ellipse at 68% 60%,#1139fb,transparent 67%)}
+main .hero .button{border-radius:40px;border-color:#555;color:#fff;background:transparent;font-size:15px}
+main .hero .button.primary{color:#fff;background:var(--blue);border-color:transparent}
+main .hero .button:hover{background:#fff;color:#161616}
+main .eyebrow:before,.section-head .section-no:before{content:'';display:inline-block;width:7px;height:7px;background:#1a44ff;border-radius:50%;margin-inline-end:9px}
+html[lang=en] main :is(.section-head,.chapter>.wrap,.section>.wrap) h2{font-family:OG,sans-serif;letter-spacing:-.045em;font-weight:510;line-height:1.06}
+main :is(.metric strong,.outcomes>article>strong){color:var(--blue)}
+main .proto-section{background:#161616 radial-gradient(circle,#ffffff12 .85px,transparent 1px) 0 0/24px 24px}
+main .chapter-nav a:hover,.footer a:hover{color:var(--blue)}
+@media(max-width:700px){
+ .top .wrap,.header .wrap{gap:8px}
+ .top .wordmark{font-size:11px;gap:7px;white-space:normal}
+ .header .identity{gap:7px}
+ .top .wordmark:after,.header .monogram{width:26px;height:26px;flex-shrink:0}
+ html[lang=en] .hero h1{font-size:clamp(36px,10.5vw,56px)}
+}
+main .hero .note{color:#bababa}
+main .hero .role :is(dt,dd,p),main .hero .proof :is(small,span,p){color:#ccc}
+@media(min-width:701px){main .hero .hero-grid{align-items:center}}
+main .hero .cover{width:100%}
+main .proto-viewer{background:radial-gradient(ellipse at 50% 120%,#1435f9,transparent 72%),#242424;border-color:#393939}
+main .proto-tools :is(.segmented,select){background:#292929}
+main .proto-tools :is(.segmented,select,button,.proto-reset),main .prototype-actions .button{border-radius:40px;border-color:#666}
+main .proto-tools .segmented button[aria-pressed=true],main .prototype-actions button[aria-pressed=true]{background:var(--blue);color:white;border-color:transparent}
+main .prototype-section{background:#f5f5f5 var(--grid)}
+main .prototype-section .demo-stage{border-radius:12px}
+main .proto-intro,main .proto-section .caption{color:#ccc}
+@media(min-width:701px){main .section-head .lead,main .section-head p{font-size:18px}}
+
+/* Only remove the page-level language control. Each screen keeps its own switch. */
+:is(.header,.top) .language{display:none}
+.top .nav{margin-inline-start:auto}

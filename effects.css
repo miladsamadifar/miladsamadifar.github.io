@@ -1,0 +1,9 @@
+@view-transition{navigation:auto}
+::view-transition{background:#141414}
+::view-transition-group(root){animation:none}
+::view-transition-old(root),::view-transition-new(root){animation:depart 1.05s both cubic-bezier(.68,0,.24,1);mix-blend-mode:normal;transform-origin:center}
+::view-transition-new(root){animation-name:enter}
+@keyframes depart{0%{transform:none}32%{transform:scale(.855)}82%,100%{transform:translateY(-104%) scale(.855)}}
+@keyframes enter{0%,21%{transform:translateY(104%) scale(.855)}72%{transform:scale(.855)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+#trail{position:fixed;inset:0;pointer-events:none;z-index:9999;width:100%;height:100%;contain:strict}
