@@ -1,41 +1,50 @@
 let fa=new URLSearchParams(location.search).get('lang')==='fa'
 const t=(a,b)=>fa?b:a
 const cases=[
- ['azki-installments-credit-en','Installments & credit','اقساط و اعتبار','One place to see what’s due and pay several insurance installments together.','دیدن بدهی‌ها و پرداخت هم‌زمان چند قسط بیمه در یک صفحه.'],
- ['azki-unified-payment-case-study-en','Unified payment','پرداخت یکپارچه','Switching between a full payment and installments without leaving checkout.','تغییر روش پرداخت بین نقدی و اقساطی بدون خروج از صفحهٔ پرداخت.']
+ ['azki-installments-credit-en','Installments & credit','اقساط و اعتبار','I moved installments into the main navigation so customers could find their payments and pay several in one transaction.','دسترسی به اقساط رو به ناوبری اصلی آوردم تا مشتری‌ها بدهی‌هاشون رو راحت‌تر پیدا کنن و چند قسط رو با یک تراکنش پرداخت کنن.'],
+ ['azki-unified-payment-case-study-en','Unified payment','پرداخت یکپارچه','I designed one checkout for three credit providers. In the second usability round, all six participants found the lowest upfront and monthly payments without help.','صفحه پرداخت رو برای سه سرویس اعتباری یکپارچه کردم. در دور دوم تست، هر شش نفر بدون کمک کمترین پیش‌پرداخت و کمترین قسط ماهانه رو پیدا کردن.']
 ]
+function projectCover(i){
+ return `<div class="visual ${i?"checkout-cover":"credit-cover"}" aria-hidden="true" style="--capture:url(cover${i}${t("en","fa")}.png)">
+   <canvas class="cover-dots"></canvas>
+   <div class="cover-stage">
+     <div class="cover-phone"><div></div></div>
+     <div class="cover-focus"></div>
+   </div>
+ </div>`
+}
 function portfolioLink(id){
  return cases.some(c=>c[0]===id)?id+'.html'+t('','?lang=fa'):'#'+id
 }
 const steps=[
- ['Find where people get stuck','پیدا کردن موانع کاربران',
- 'I talk to customers, listen to what reaches support, and look at how people actually use the product. That helps me decide which problem is worth solving.',
- 'با مشتری‌ها صحبت می‌کنم، بازخوردهایی رو که به پشتیبانی می‌رسه می‌خونم و می‌بینم مردم چطور از محصول استفاده می‌کنن. این‌طوری تصمیم می‌گیرم حل کدوم مسئله ارزش بیشتری داره.',
+ ['Find the problem first','اول مسئله رو پیدا می‌کنم',
+ 'Before designing, I talk to customers, review support feedback and look at how people use the product. I want to understand where they get stuck and why.',
+ 'قبل از شروع دیزاین با مشتری‌ها صحبت می‌کنم، بازخوردهای پشتیبانی رو می‌خونم و رفتار کاربرها رو بررسی می‌کنم تا بفهمم دقیقاً کجا و چرا به مشکل می‌خورن.',
  'Interviews|Support insights|Clarity','مصاحبه|بازخورد پشتیبانی|Clarity'],
- ['Make the tradeoffs visible','روشن کردن هزینهٔ انتخاب‌ها',
- 'I bring options to product and engineering early. We can see what each option makes easier for customers, what it costs to build, and what can wait.',
- 'از همون اول گزینه‌ها رو با تیم محصول و مهندسی بررسی می‌کنم. با هم می‌سنجیم هر گزینه چه کاری رو برای مشتری راحت‌تر می‌کنه، ساختنش چقدر هزینه داره و چه چیزی می‌تونه صبر کنه.',
+ ['Discuss options with the team','بررسی راه‌حل‌ها با تیم',
+ 'I discuss different solutions with product and engineering early, so we can decide what makes sense for the user, the business and the time we have.',
+ 'از همون اول راه‌حل‌ها رو با تیم محصول و فنی بررسی می‌کنم تا ببینیم با توجه به نیاز کاربر، بیزنس و زمانی که داریم کدوم گزینه منطقی‌تره.',
  'Product thinking|Prioritization|Collaboration','تفکر محصول|اولویت‌بندی|همکاری'],
- ['Design beyond the happy path','طراحی برای وقتی که مشکلی پیش میاد',
- 'I design the main flow and what happens when something changes: a request fails, a user goes back, or a step takes longer than expected. I use the design system to keep those states consistent.',
- 'کنار مسیر اصلی، حالت‌هایی رو هم طراحی می‌کنم که درخواست ناموفق می‌شه، کاربر برمی‌گرده یا یک مرحله بیشتر از انتظار طول می‌کشه. از دیزاین سیستم کمک می‌گیرم تا این حالت‌ها یکدست باشن.',
+ ['Design the whole flow','طراحی تمام حالت‌های فلو',
+ 'I design the main flow, but I also think about errors, loading, going back and changing a choice. I use the design system to keep those states consistent.',
+ 'فقط مسیر اصلی رو طراحی نمی‌کنم؛ خطاها، لودینگ، برگشت و تغییر انتخاب کاربر رو هم در نظر می‌گیرم. از دیزاین سیستم استفاده می‌کنم تا همه حالت‌ها یکدست باشن.',
  'Figma|Design systems|Interaction states','فیگما|دیزاین سیستم|حالت‌های تعامل'],
- ['Prototype what needs to feel real','ساخت پروتوتایپ با رفتار واقعی',
- 'When a decision depends on how something behaves, I build a version people can try. I use Codex and Claude to help turn Figma flows into HTML prototypes with real inputs, working states, and responsive layouts.',
- 'وقتی تصمیم به رفتار محصول بستگی داره، نسخه‌ای می‌سازم که بشه باهاش کار کرد. با کمک Codex و Claude مسیرهای فیگما رو به پروتوتایپ HTML با ورودی‌های واقعی، حالت‌های تعاملی و چیدمان واکنش‌گرا تبدیل می‌کنم.',
+ ['Build a prototype people can use','ساخت پروتوتایپ تعاملی',
+ 'Sometimes a Figma prototype isn\'t enough to see how a flow works. I use Codex and Claude to build interactive HTML prototypes and test them on mobile and desktop.',
+ 'بعضی وقت‌ها پروتوتایپ فیگما برای بررسی رفتار فلو کافی نیست. با Codex و Claude پروتوتایپ HTML می‌سازم تا بتونم فلو رو در موبایل و دسکتاپ امتحان کنم.',
  'Codex|Claude|HTML prototypes','Codex|Claude|پروتوتایپ HTML'],
  ['Test, revise, and hand off','تست، اصلاح و تحویل',
- 'I watch people try the flow, revise what confuses them, and make the rules and edge cases clear for the team building it.',
- 'می‌بینم آدم‌ها چطور مسیر رو طی می‌کنن، جاهای گیج‌کننده رو اصلاح می‌کنم و قوانین و حالت‌های خاص رو برای تیمی که محصول رو می‌سازه توضیح می‌دم.',
+ 'I test the design with users, fix what doesn\'t work and document the flow and its different states before handoff.',
+ 'دیزاین رو با کاربر تست می‌کنم، مشکلاتی که می‌بینم رو اصلاح می‌کنم و قبل از تحویل، فلو و حالت‌های مختلفش رو مستند می‌کنم.',
  'Usability testing|Iteration|Handoff','تست کاربردپذیری|بازنگری|تحویل طرح']
 ]
 const paragraphs=[
- t('I’m Milad Samadifar, a Senior Product Designer at Azki. I do my best work when the problem is still open and several teams need to agree on what to solve. I talk to customers, look at how they use the product, and bring what I learn into conversations with product and engineering.',
- 'من میلاد صمدی‌فرم، طراح ارشد محصول در ازکی. بهترین کارم رو وقتی انجام می‌دم که مسئله هنوز بازه و چند تیم باید روی چیزی که قراره حل کنن به توافق برسن. با مشتری‌ها صحبت می‌کنم، می‌بینم چطور از محصول استفاده می‌کنن و از چیزهایی که یاد می‌گیرم توی گفت‌وگو با تیم محصول و مهندسی استفاده می‌کنم.'),
- t('I pay close attention to the parts of a flow that are easy to miss: what changes when someone picks a different option, what happens when a step fails, and whether they know how to continue. I like making those decisions visible early, while the team can still change them.',
- 'به بخش‌هایی از مسیر کاربر دقت می‌کنم که ممکنه به‌راحتی نادیده گرفته بشن. با انتخاب گزینه‌ای دیگه چی تغییر می‌کنه؟ اگه مرحله‌ای ناموفق باشه چی می‌شه؟ کاربر می‌دونه چطور ادامه بده؟ دوست دارم این تصمیم‌ها رو زود با تیم در میون بذارم، وقتی هنوز فرصت تغییرشون هست.'),
- t('I use Figma to explore options and AI-assisted coding to build prototypes when a static screen can’t answer the question. I like leaving behind something other people can build on: a clearer decision, a reusable pattern, or a flow the team can test for themselves.',
- 'با فیگما گزینه‌های مختلف رو بررسی می‌کنم و وقتی یک تصویر ثابت جواب سؤالم رو نمی‌ده، با کمک هوش مصنوعی کد می‌زنم و پروتوتایپ می‌سازم. دوست دارم نتیجهٔ کارم به بقیه کمک کنه کار رو ادامه بدن، چه تصمیمی روشن‌تر باشه، چه الگویی قابل‌استفادهٔ مجدد یا مسیری که تیم بتونه خودش امتحان کنه.')
+ t('I’m Milad Samadifar, a Senior Product Designer at Azki. Most of my work is in insurance, payments and credit. I enjoy projects where the problem isn\'t fully defined yet. I work with product and engineering to understand it before we decide what to build.',
+ 'من میلاد صمدی‌فرم، طراح ارشد محصول در ازکی. بیشتر روی پروژه‌های بیمه، پرداخت و اعتبار کار می‌کنم. پروژه‌هایی رو دوست دارم که مسئله‌شون هنوز کاملاً مشخص نیست. با تیم محصول و فنی مسئله رو بررسی می‌کنیم، قبل از اینکه تصمیم بگیریم چی بسازیم.'),
+ t('The details of a flow matter to me. What happens when a user changes their mind, hits an error or tries to go back? I try to answer those questions during design, before they become problems during implementation.',
+ 'جزئیات فلو برام مهمه. اگه کاربر نظرش عوض بشه، به خطا بخوره یا بخواد برگرده چه اتفاقی می‌افته؟ سعی می‌کنم جواب این سؤال‌ها رو موقع دیزاین پیدا کنم، نه وقتی که تیم فنی داره پیاده‌سازیش می‌کنه.'),
+ t('I use Figma to explore and design solutions. When I need to understand how something actually works, I make an HTML prototype with Codex or Claude. I want the team to be able to try the flow before they build it.',
+ 'با فیگما راه‌حل‌های مختلف رو دیزاین می‌کنم. وقتی می‌خوام رفتار واقعی یه فلو رو بررسی کنم، با Codex یا Claude پروتوتایپ HTML می‌سازم تا تیم بتونه قبل از پیاده‌سازی اون رو امتحان کنه.')
 ]
 function bindBiography(){
  const rail=document.querySelector('.bio-rail'),items=[...rail.children]
@@ -90,7 +99,7 @@ function render(){
  document.documentElement.lang=t('en','fa')
  document.documentElement.dir=t('ltr','rtl')
  const name=t('Milad Samadifar','میلاد صمدی‌فر')
- document.title=name+' — '+t('Product Designer','طراح محصول')
+ document.title=name+' — '+t('Senior Product Designer','طراح ارشد محصول')
  stopScene();cleanMotion()
  document.body.innerHTML=`${navigation(name)}
  <main>${intro()}
@@ -99,8 +108,8 @@ function render(){
  <section id="work">
  <h2 class="tag">${t('Selected work','پروژه‌های منتخب')}</h2>
  <div class="projects">${cases.map(([id,n,f,en,ir],i)=>`<a class="project" href="${portfolioLink(id)}">
- <div class="visual"><img src="cover${i}${t('en','fa')}.png" alt=""></div>
- <div class="summary"><small>AZKI / 0${i+1}</small><h3>${t(n,f)}</h3><p>${t(en,ir)}</p>
+ ${projectCover(i)}
+ <div class="summary"><small dir="ltr">AZKI / 0${i+1}</small><h3>${t(n,f)}</h3><p>${t(en,ir)}</p>
  <span>${t('View case study','مشاهدهٔ کیس‌استادی')} <i>↗</i></span></div></a>`).join('')}</div>
  </section>
  <section id="process"><div class="pin">
@@ -124,6 +133,10 @@ function render(){
  <a class="pill" href="https://www.linkedin.com/in/milad-samadifar/" target="_blank" rel="noopener">${t('LinkedIn','لینکدین')}<i>↗</i></a>
  <a class="pill resume" href="Milad-Samadifar-Resume.pdf" download="Milad-Samadifar-Resume.pdf"><span>${t('Résumé','رزومه')}<small>${t('Download PDF','دانلود PDF')}</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></i></a></div></div></section></main>
  <footer>© ${name}<a href="#home">${t('Back to top','بازگشت به بالا')} ↑</a></footer>`
+ if(!fa) document.querySelectorAll('.cover-focus').forEach((el,i)=>{
+   el.inert=true
+   el.attachShadow({mode:'open'}).innerHTML=coverFragments[i]
+ })
  bindNav();startScene();cleanMotion=initMotion()
  bindBiography()
 

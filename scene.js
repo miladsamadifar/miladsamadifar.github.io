@@ -9,48 +9,83 @@ document.querySelector('#menu').onclick=()=>dialog.showModal()
 dialog.onclick=e=>{if(e.target.closest('button,a')||e.target===dialog)dialog.close()}
 }
 function intro(){return `<section class="hero"><canvas aria-hidden="true"></canvas>
-<div class="copy"><div class="meta"><span>${t('Product Designer','طراح محصول')}</span><span>${t('Web & Mobile','وب و موبایل')}</span><time></time></div>
-<h1>${t('Every step counts.','هر قدم مهمه.')} <em>${t('I’m Milad, a product designer working on insurance and payments.','من میلادم، طراح محصول. خرید بیمه و پرداخت رو برای آدم‌ها ساده‌تر می‌کنم.')}</em></h1>
+<div class="copy"><div class="meta"><span>${t('Senior Product Designer','طراح ارشد محصول')}</span><span>${t('Web & Mobile','وب و موبایل')}</span><time></time></div>
+<h1>${t('I help teams decide what to build and why.','به تیم‌ها کمک می‌کنم تصمیم بگیرن چی بسازن و چرا.')}</h1>
+<p class="lead">${t('I’m Milad, a Senior Product Designer at Azki. I work on insurance, payments and credit. I work with product and engineering from the first conversations with customers through implementation.','من میلادم، طراح ارشد محصول در ازکی. روی بیمه، پرداخت و اعتبار کار می‌کنم و از پیدا کردن مسئله تا پیاده‌سازی دیزاین با تیم محصول و فنی همراه می‌شم.')}</p>
 <div class="actions"><a class="pill blue" href="#work"><span>${t('See the work','مشاهده پروژه‌ها')}<small>${t('Case studies & prototypes','کیس‌استادی و پروتوتایپ‌ها')}</small></span><i>→</i></a><a class="pill" href="#about">${t('About me','درباره من')}<i>→</i></a></div></div>
 <div class="signature" dir="ltr"><span>MILAD SAMADIFAR</span></div></section>`}
 function startScene(){
-let q=s=>document.querySelector(s),cv=q('.hero canvas'),ctx=cv.getContext('2d'),hero=q('.hero'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
-let w,h,d,points=[],mx=-999,my=-999,frame,dirty=true
-const clock=()=>q('time').textContent=new Date().toLocaleTimeString(fa?'fa-IR':'en-GB',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit'})+t(' in Tehran',' تهران')
-clock();let timer=setInterval(clock,30000)
-const logo=q('.personal-mark')
-function size(){
-w=cv.clientWidth;h=cv.clientHeight;d=Math.min(devicePixelRatio,2);cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0)
-const word=q('.signature span');word.style.transform='none';word.style.transform='scaleX('+word.parentElement.clientWidth/word.getBoundingClientRect().width+')'
-if(!logo.naturalWidth||!w||!h)return
-let mask=document.createElement('canvas');mask.width=w;mask.height=h
-let g=mask.getContext('2d'),scale=Math.min((w-8)/logo.naturalWidth,(h-8)/logo.naturalHeight)
-let sw=logo.naturalWidth*scale,sh=logo.naturalHeight*scale
-g.drawImage(logo,(w-sw)/2,(h-sh)/2,sw,sh)
-let pixels=g.getImageData(0,0,w,h).data;points=[]
-for(let j=0;j<h;j+=4)for(let i=0;i<w;i+=4)if(pixels[(j*w+i)*4+3]>100)points.push([i,j,i,j])
-dirty=true
-}
-logo.addEventListener('load',size,{once:true})
-size();document.fonts.ready.then(()=>{if(cv.isConnected)size()})
-hero.onpointermove=e=>{if(reduce)return;let r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;dirty=true}
-hero.onpointerleave=hero.onpointercancel=()=>{mx=my=-999;dirty=true}
-hero.onpointerup=e=>{if(e.pointerType==='touch')hero.onpointerleave()}
-function loop(){
-frame=requestAnimationFrame(loop)
-if(dirty&&scrollY<h+innerHeight){
-dirty=false;ctx.clearRect(0,0,w,h);ctx.fillStyle='#0028D8'
-let radius=Math.min(116,w*.21)
-for(let p of points){
-let dx=p[0]-mx,dy=p[1]-my,r=Math.hypot(dx,dy)||.1,f=r<radius*1.65?Math.pow(1-r/(radius*1.65),2)*radius*1.12/r:0
-let a=p[0]+dx*f,b=p[1]+dy*f
-p[2]+=(a-p[2])*.23;p[3]+=(b-p[3])*.23
-if(Math.abs(a-p[2])+Math.abs(b-p[3])>.1)dirty=true
-ctx.fillRect(Math.round(p[2]),Math.round(p[3]),2,2)
-}}
+ const clock=()=>document.querySelector('time').textContent=new Date().toLocaleTimeString(fa?'fa-IR':'en-GB',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit'})+t(' in Tehran',' تهران')
+ clock()
+ const timer=setInterval(clock,30000)
+ const logo=document.querySelector('.personal-mark')
+ const word=document.querySelector('.signature span')
+ const fit=()=>{
+  if(!word.isConnected)return
+  word.style.transform='none'
+  word.style.transform='scaleX('+word.parentElement.clientWidth/word.getBoundingClientRect().width+')'
  }
-window.addEventListener('resize',size);loop()
-stopScene=()=>{clearInterval(timer);cancelAnimationFrame(frame);window.removeEventListener('resize',size)}
+ fit()
+ document.fonts.ready.then(fit)
+ window.addEventListener('resize',fit)
+ const dispose=[...document.querySelectorAll('.hero canvas,.cover-dots')].map(cv=>dotField(cv,logo))
+ stopScene=()=>{clearInterval(timer);window.removeEventListener('resize',fit);dispose.forEach(fn=>fn())}
+}
+
+// Each canvas samples the same mark and redraws only while its dots are moving.
+function dotField(cv,logo){
+ const ctx=cv.getContext('2d'),host=cv.parentElement
+ const cover=cv.classList.contains('cover-dots')
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ let w,h,points=[],mx=-999,my=-999,frame=0
+ function size(){
+  w=cv.clientWidth;h=cv.clientHeight
+  if(!logo.naturalWidth||!w||!h)return
+  const d=Math.min(devicePixelRatio,2)
+  cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0)
+  const mask=document.createElement('canvas')
+  mask.width=w;mask.height=h
+  const g=mask.getContext('2d')
+  const scale=cover?Math.max(w/logo.naturalWidth,h/logo.naturalHeight)*1.18:Math.min((w-8)/logo.naturalWidth,(h-8)/logo.naturalHeight)
+  const sw=logo.naturalWidth*scale,sh=logo.naturalHeight*scale
+  const offset=host.classList.contains('checkout-cover') ? .36 : .64
+  g.drawImage(logo,cover?w*offset-sw/2:(w-sw)/2,cover?h*.20-sh*.55:(h-sh)/2,sw,sh)
+  const pixels=g.getImageData(0,0,w,h).data
+  points=[]
+  for(let j=0;j<h;j+=4)for(let i=0;i<w;i+=4)if(pixels[(j*w+i)*4+3]>100)points.push([i,j,i,j])
+  request()
+ }
+ function request(){if(!frame)frame=requestAnimationFrame(paint)}
+ function move(e){
+  if(reduce.matches)return
+  const rect=cv.getBoundingClientRect()
+  mx=e.clientX-rect.left;my=e.clientY-rect.top
+  request()
+ }
+ function reset(){mx=my=-999;request()}
+ function up(e){if(e.pointerType==='touch')reset()}
+ function paint(){
+  frame=0
+  ctx.clearRect(0,0,w,h);ctx.fillStyle='#0028D8'
+  const radius=Math.min(116,w*.21)
+  let moving=false
+  for(const p of points){
+   const dx=p[0]-mx,dy=p[1]-my,r=Math.hypot(dx,dy)||.1
+   const f=r<radius*1.65?Math.pow(1-r/(radius*1.65),2)*radius*1.12/r:0
+   const a=p[0]+dx*f,b=p[1]+dy*f
+   p[2]+=(a-p[2])*.23;p[3]+=(b-p[3])*.23
+   if(Math.abs(a-p[2])+Math.abs(b-p[3])>.1)moving=true
+   ctx.fillRect(Math.round(p[2]),Math.round(p[3]),2,2)
+  }
+  if(moving)request()
+ }
+ const observer=new ResizeObserver(size)
+ observer.observe(cv)
+ logo.addEventListener('load',size,{once:true})
+ host.onpointermove=move
+ host.onpointerleave=host.onpointercancel=reset
+ host.onpointerup=up
+ return ()=>{observer.disconnect();cancelAnimationFrame(frame);logo.removeEventListener('load',size);host.onpointermove=host.onpointerleave=host.onpointercancel=host.onpointerup=null}
 }
 
 // Sample five line drawings on the same grid so the individual dots can travel between them.
