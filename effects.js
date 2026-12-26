@@ -54,3 +54,21 @@
   move(r.left+e.data.x*r.width,r.top+e.data.y*r.height,e.data.hot)
  })
 })()
+
+;(()=>{
+ function mountBackToTop(){
+  if(document.getElementById('folio-back-to-top'))return
+  const button=document.createElement('button')
+  button.type='button';button.id='folio-back-to-top';button.hidden=true
+  button.setAttribute('aria-label','Back to top');button.title='Back to top'
+  button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg><span>Back to top</span>'
+  document.body.append(button)
+  const update=()=>{button.hidden=window.scrollY<240}
+  window.addEventListener('scroll',update,{passive:true});window.addEventListener('pageshow',update);update()
+  button.addEventListener('click',event=>{
+   if(event.detail===0){const target=document.querySelector('header a,header button,main');if(target){if(!target.matches('a,button'))target.tabIndex=-1;target.focus({preventScroll:true})}}
+   window.scrollTo({top:0,left:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+  })
+ }
+ if(document.readyState==='complete')mountBackToTop();else document.addEventListener('DOMContentLoaded',mountBackToTop,{once:true})
+})()

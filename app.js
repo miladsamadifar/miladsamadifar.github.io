@@ -1,7 +1,8 @@
-let fa=new URLSearchParams(location.search).get('lang')==='fa'
+const fa=false
+{const url=new URL(location.href);if(url.searchParams.has('lang')){url.searchParams.delete('lang');history.replaceState(history.state,'',url)}}
 const t=(a,b)=>fa?b:a
 const cases=[
- ['azki-installments-credit-en','Installments & credit','اقساط و اعتبار','I moved installments into the main navigation so customers could find their payments and pay several in one transaction.','دسترسی به اقساط رو به ناوبری اصلی آوردم تا مشتری‌ها بدهی‌هاشون رو راحت‌تر پیدا کنن و چند قسط رو با یک تراکنش پرداخت کنن.'],
+ ['azki-installments-credit-en','Installments & credit','اقساط و اعتبار','I moved installments into the main navigation so customers could find their payments and pay several in one transaction. In the first three months, about 85% of installment payment value went through the new page.','دسترسی به اقساط رو به ناوبری اصلی آوردم تا مشتری‌ها بدهی‌هاشون رو راحت‌تر پیدا کنن و چند قسط رو با یک تراکنش پرداخت کنن.'],
  ['azki-unified-payment-case-study-en','Unified payment','پرداخت یکپارچه','I designed one checkout for three credit providers. In the second usability round, all six participants found the lowest upfront and monthly payments without help.','صفحه پرداخت رو برای سه سرویس اعتباری یکپارچه کردم. در دور دوم تست، هر شش نفر بدون کمک کمترین پیش‌پرداخت و کمترین قسط ماهانه رو پیدا کردن.']
 ]
 function projectCover(i){
@@ -132,7 +133,7 @@ function render(){
  <div class="contacts"><a class="pill blue" href="mailto:md.samadifar@gmail.com"><span>${t('Email me','ایمیل')}<small dir="ltr">md.samadifar@gmail.com</small></span><i>↗</i></a>
  <a class="pill" href="https://www.linkedin.com/in/milad-samadifar/" target="_blank" rel="noopener">${t('LinkedIn','لینکدین')}<i>↗</i></a>
  <a class="pill resume" href="Milad-Samadifar-Resume.pdf" download="Milad-Samadifar-Resume.pdf"><span>${t('Résumé','رزومه')}<small>${t('Download PDF','دانلود PDF')}</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></i></a></div></div></section></main>
- <footer>© ${name}<a href="#home">${t('Back to top','بازگشت به بالا')} ↑</a></footer>`
+ <footer>© ${name}</footer>`
  if(!fa) document.querySelectorAll('.cover-focus').forEach((el,i)=>{
    el.inert=true
    el.attachShadow({mode:'open'}).innerHTML=coverFragments[i]
